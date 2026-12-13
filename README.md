@@ -1,10 +1,11 @@
 <h1 align="center">Hi, I'm Achraf Rejouan</h1>
-<h3 align="center">Backend Engineer · Distributed Systems · Event-Driven Architecture · Tunisia</h3>
+<h3 align="center">Full-Stack Developer · Backend Depth · Distributed Systems · Tunisia</h3>
 
 <p align="center">
-  <strong>Licence Appliquée en Informatique</strong> (Information Systems Development), ISET Zaghouan — graduated with Excellent distinction.<br/>
-  I build backend systems in <strong>Java 21 / Spring Boot 3</strong> with <strong>Kafka</strong>, <strong>PostgreSQL</strong> and <strong>Redis</strong>,<br/>
-  and I care about what they do under concurrency and failure — measured, not asserted.
+  <strong>Licence Appliquée en Informatique</strong> (Information Systems Development), ISET Zaghouan — graduated with <strong>Excellent</strong> distinction.<br/>
+  Currently pursuing the <strong>Mastère Professionnel ISID</strong> in Decision-Support Information Systems (2026 – 2028).<br/>
+  I build full-stack web systems — <strong>Java 21 / Spring Boot 3</strong> with <strong>Kafka</strong> and <strong>PostgreSQL</strong>, <strong>Symfony</strong> and <strong>Laravel</strong> services, <strong>NestJS</strong> data platforms —<br/>
+  and I care about what they do under concurrency and failure: measured, not asserted.
 </p>
 
 <p align="center">
@@ -30,22 +31,38 @@ Five services behind a transactional outbox. Four of six correctness invariants 
 
 Integration, concurrency and chaos suites run against real Postgres, Redis and Kafka via Testcontainers and Toxiproxy in CI. No infrastructure is mocked anywhere — an ArchUnit rule enforces it. `./wassal.sh demo` reproduces every claim in the README, misses included.
 
-**[TalentMatcher](https://github.com/Achraf-Rejouan/Talent_Matcher)** — AI recruitment platform (final graduation project) · `Java` `Spring Boot` `Kafka` `Oracle XE 21c` `Angular 17`
+**[TalentMatcher](https://github.com/Achraf-Rejouan/Talent_Matcher)** — AI recruitment platform, final graduation project (defended June 2026, **18/20 — Excellent**) · `Spring Boot` `Kafka` `Oracle XE 21c` `Keycloak` `Angular 17` `FastAPI`
 
-Six Spring Boot microservices communicating over Kafka, schema-per-service on Oracle XE 21c, secured with Keycloak (OAuth2/PKCE, JWT, RBAC). An SBERT semantic matching engine scores candidates against job requirements and returns an explainable breakdown rather than an opaque number. 77 automated tests across four Scrum sprints.
+Six services — five Spring Boot plus a Python FastAPI matcher — communicating over Kafka, schema-per-service on Oracle XE 21c, secured with Keycloak (OAuth2/OIDC/PKCE, JWT, RBAC). An SBERT hybrid matching engine scores candidates against job requirements and returns an explainable breakdown rather than an opaque number. Built across four Scrum sprints; I owned backend and infrastructure.
 
-**[IDAP](https://github.com/Achraf-Rejouan/ISET-Decisional-Analytics-Platform-IDAP)** — academic BI / data-warehouse platform, deployed to production · `NestJS` `Next.js` `PostgreSQL`
+**[IDAP](https://github.com/Achraf-Rejouan/ISET-Decisional-Analytics-Platform-IDAP)** — academic BI / data-warehouse platform, [deployed to production](https://idap-web.vercel.app/) · `NestJS` `Next.js` `PostgreSQL` `Neon`
 
-The full decisional chain: append-only event log → immutable staging → scheduled ETL → Kimball star schema with SCD Type 2 dimensions → data marts across five grains → drill-down BI dashboards. Every published figure is recomputed from staging on each run; a failed reconciliation withholds the mart instead of publishing wrong numbers. **285,000 events** rebuilt deterministically in **46 s**; dashboard query latency cut from **788 ms to 7 ms**.
+The full decisional chain: append-only event log → immutable staging → scheduled ETL → Kimball star schema with SCD Type 2 dimensions → data marts across five grains → drill-down BI dashboards. Every published figure is recomputed from staging on each run; a failed reconciliation withholds the mart instead of publishing wrong numbers. **285,000 events** rebuilt deterministically in **46 s**; dashboard query latency cut from **788 ms to 7 ms**; runs on Vercel + Neon for **$0 / month**.
 
-Also on this profile: **[fa-dhakker](https://github.com/Achraf-Rejouan/fa-dhakker)** — a step-by-step Islamic prayer learning application (Next.js, TypeScript).
+**[TicketTriage](https://github.com/Achraf-Rejouan/ticket-triage-symfony)** — LLM support-ticket classification API · `PHP 8.3` `Symfony 7.4` `Symfony Messenger` `PostgreSQL` `Docker` `GitHub Actions`
+
+Asynchronous classification through Symfony Messenger with an OpenAI-compatible LLM client: output validation, one re-prompt, retries with backoff, and a rules-based fallback when the model isn't reachable. Ticket creation is idempotent through a database unique constraint — **50 parallel requests with one key produced one ticket**. **77 tests** against real PostgreSQL and the real message transport, including a worker killed mid-processing. **63%** category accuracy on 120 synthetic tickets vs a **45%** rules baseline.
+
+**[MediTrack](https://github.com/Achraf-Rejouan/MediTrack)** — healthcare appointment platform, built at Arabsoft · `Spring Boot` `PostgreSQL` `JPA/Hibernate` `Angular` — REST APIs, RBAC, and scheduling-conflict prevention via optimistic locking.
+
+Also on this profile: **[fa-dhakker](https://github.com/Achraf-Rejouan/fa-dhakker)** / فَذَكِّر — step-by-step Islamic prayer learning platform ([live](https://fa-dhakker.vercel.app/)) · `Next.js` `TypeScript` `Tailwind CSS`.
+
+---
+
+## Experience
+
+- **Backend Developer (PFE)** · Arabsoft, Tunis — Feb – May 2026 — Spring Security, JWT/RBAC, structured exception handling, Dockerised deployment following clean architecture; built TalentMatcher across four Scrum sprints.
+- **Full-Stack Developer Intern** · Arabsoft, Tunis — Jan – Feb 2025 — built MediTrack (Spring Boot + Angular): REST APIs, RBAC, and scheduling-conflict prevention via optimistic locking.
+- **Contributor** · Laravel/Bagisto e-commerce platform (production, remote) — 2026 – Present — feature work against a live, running codebase rather than a greenfield build.
 
 ---
 
 ## Currently
 
+- Master's in progress: **Mastère Professionnel ISID** — Decision-Support Information Systems (ISET Zaghouan, 2026 – 2028)
 - Deep-diving into **distributed systems**, **correctness under failure**, and **data-warehouse design**
-- Certified: **ISTQB-syllabus Software Testing** (GOMYCODE) · **Software Engineer** and **REST API (Intermediate)** (HackerRank) · **Model Context Protocol** and **Claude Code in Action** (Anthropic) · **Data Science Essentials with Python** and **Linux Unhatched** (Cisco)
+- Certified: **ISTQB-syllabus Software Testing** (GOMYCODE) · **Software Engineer** and **REST API (Intermediate)** (HackerRank) · **Data Science Essentials with Python** and **Linux Unhatched** (Cisco) · **Enhancing Applications with Embeddable AI** (IBM) · **Model Context Protocol**, **Claude Code in Action**, **Claude with Google Vertex AI** (Anthropic)
+- Languages: **Arabic** (native) · **English** (B2) · **French** (A2–B1)
 - Open to backend / full-stack roles — Tunis, Zaghouan or remote
 
 ---
@@ -59,6 +76,9 @@ Also on this profile: **[fa-dhakker](https://github.com/Achraf-Rejouan/fa-dhakke
 ![Apache Kafka](https://img.shields.io/badge/Apache_Kafka-231F20?style=for-the-badge&logo=apache-kafka&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
 ![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?style=for-the-badge&logo=keycloak&logoColor=white)
+![Symfony](https://img.shields.io/badge/Symfony-000000?style=for-the-badge&logo=symfony&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
